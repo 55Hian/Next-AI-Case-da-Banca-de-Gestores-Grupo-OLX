@@ -73,6 +73,8 @@ class AgenteService:
                 usou_llm = True
                 if dados_llm.get("protocolo") and not ent.protocolo:
                     ent.protocolo = str(dados_llm["protocolo"]).strip().upper()
+                if dados_llm.get("eh_folha"):
+                    ent.eh_folha = True
                 if dados_llm.get("data_exata") and not ent.data_exata:
                     ent.data_exata = str(dados_llm["data_exata"])
                 if dados_llm.get("mes_referencia") and not ent.mes_referencia:

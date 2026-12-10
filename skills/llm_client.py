@@ -23,9 +23,10 @@ class LLMClient:
     def __init__(self) -> None:
         self.provider = os.getenv("LLM_PROVIDER", "none").strip().lower()
         self.api_key = os.getenv("LLM_API_KEY", "").strip()
-        self.model = os.getenv("LLM_MODEL", "gemini-2.5-flash").strip()
+        self.model = os.getenv("LLM_MODEL", "gemini-3.5-flash-lite").strip()
         self.base_url = os.getenv("LLM_BASE_URL", "").strip()
         self.uso = UsoLLM()
+        self.ultimo_erro: Optional[str] = None
 
     @property
     def ativo(self) -> bool:
@@ -42,18 +43,21 @@ class LLMClient:
             "Extraia as entidades deste pedido de comprovante de pagamento em PT-BR e "
             "responda APENAS com um JSON válido contendo as chaves: "
             "fornecedor (string ou null), cnpj (string ou null), protocolo (string ou null), "
+            "eh_folha (boolean - true se pedir folha de pagamento ou salários), "
             "data_exata (YYYY-MM-DD ou null), mes_referencia (YYYY-MM ou null), "
             "valor (float ou null), valor_aproximado (boolean).\n"
             f"Data de referência do pedido: {data_hora_ref}\n"
             f"Texto do pedido: {texto}"
         )
 
+        self.ultimo_erro = None
         try:
             if self.provider == "gemini":
                 return self._chamar_gemini_json(prompt)
             if self.provider == "openai":
                 return self._chamar_openai_json(prompt)
-        except Exception:
+        except Exception as exc:
+            self.ultimo_erro = str(exc)[:220]
             return None
         return None
 
@@ -76,7 +80,9 @@ class LLMClient:
         self.uso.tokens_entrada += int(usage.get("promptTokenCount", 0))
         self.uso.tokens_saida += int(usage.get("candidatesTokenCount", 0))
 
-        text = data["candidates"][0]["content"]["parts"][0]["text"]
+        text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+        if text.startswith("```"):
+            text = text.strip("`").removeprefix("json").strip()
         return json.loads(text)
 
     def _chamar_openai_json(self, prompt: str) -> Optional[Dict[str, Any]]:
