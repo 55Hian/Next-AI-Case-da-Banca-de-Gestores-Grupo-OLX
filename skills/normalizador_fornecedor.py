@@ -80,6 +80,10 @@ class NormalizadorFornecedor:
             if len(c) >= 4:
                 candidatos.append(c)
 
+        # Quando recebe o nome direto (ex.: extraído pela LLM sem preposição), inclui o texto inteiro
+        if 4 <= len(norm_texto) <= 65 and norm_texto not in candidatos:
+            candidatos.append(norm_texto)
+
         # Match exato sem sufixo societário (somente se o núcleo completo existir no cadastro)
         for cand in candidatos:
             cand_sem = re.sub(r"\s+", " ", _SUFIXOS_RE.sub("", cand)).strip()
@@ -89,7 +93,8 @@ class NormalizadorFornecedor:
                 return MatchFornecedor(r, rn, c, cc, 96.0, "nome_sem_sufixo")
 
         # 4. Fuzzy matching estrito (fuzz.ratio) nos candidatos extraídos para corrigir erros de grafia
-        # Evita falsos positivos por palavras genéricas ("Construções", "Serviços", "Telecom")
+        # Compara tanto com a razão social completa quanto sem sufixo societário
+        chaves_sem_sufixo = list(self._nomes_sem_sufixo.keys())
         melhor: Optional[MatchFornecedor] = None
         for cand in candidatos:
             res = process.extractOne(cand, self._nomes_norm, scorer=fuzz.ratio)
@@ -99,5 +104,15 @@ class NormalizadorFornecedor:
                 if melhor is None or score > melhor.confianca:
                     r, rn, c, cc = self._por_norm[rn]
                     melhor = MatchFornecedor(r, rn, c, cc, round(score, 1), "fuzzy_candidato")
+
+            cand_sem = re.sub(r"\s+", " ", _SUFIXOS_RE.sub("", cand)).strip()
+            if len(cand_sem) >= 6:
+                res_sem = process.extractOne(cand_sem, chaves_sem_sufixo, scorer=fuzz.ratio)
+                if res_sem and res_sem[1] >= limiar_fuzzy:
+                    rn = self._nomes_sem_sufixo[res_sem[0]][0]
+                    score = float(res_sem[1])
+                    if melhor is None or score > melhor.confianca:
+                        r, rn, c, cc = self._por_norm[rn]
+                        melhor = MatchFornecedor(r, rn, c, cc, round(score, 1), "fuzzy_sem_sufixo")
 
         return melhor

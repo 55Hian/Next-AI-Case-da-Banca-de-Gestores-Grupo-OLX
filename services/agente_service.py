@@ -75,8 +75,12 @@ class AgenteService:
                     ent.protocolo = str(dados_llm["protocolo"]).strip().upper()
                 if dados_llm.get("eh_folha"):
                     ent.eh_folha = True
-                if dados_llm.get("data_exata") and not ent.data_exata:
+                if dados_llm.get("data_exata"):
                     ent.data_exata = str(dados_llm["data_exata"])
+                elif forcar_llm and ent.data_exata and not any(ch.isdigit() for ch in ent.texto_limpo if ch == "/"):
+                    # Se a LLM confirmou que não há data de pagamento (ex: "relatório hoje"), limpa falso positivo relativo
+                    if "hoje" in ent.texto_limpo.lower():
+                        ent.data_exata = None
                 if dados_llm.get("mes_referencia") and not ent.mes_referencia:
                     ent.mes_referencia = str(dados_llm["mes_referencia"])
                 if dados_llm.get("valor") is not None and ent.valor is None:
