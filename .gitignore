@@ -1,0 +1,23 @@
+# Ambiente Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Segredos e variáveis locais
+.env
+
+# Base de dados do case (regra: NÃO republicar no repositório público)
+dados/base_candidato/
+base_candidato/
+*.sqlite
+*.db
+*.db-journal
+
+# Logs e temporários
+*.log
+.DS_Store
+Thumbs.db
