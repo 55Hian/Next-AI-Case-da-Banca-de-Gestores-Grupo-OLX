@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+from pathlib import Path
 
 from dotenv import load_dotenv
 from fastapi import FastAPI
@@ -12,6 +13,7 @@ from controller.pedidos_controller import configurar_agente, router as pedidos_r
 from services.agente_service import AgenteService
 
 load_dotenv()
+_BASE_APP_DIR = Path(__file__).resolve().parent
 
 
 def criar_app(db_path: str | None = None) -> FastAPI:
@@ -21,7 +23,10 @@ def criar_app(db_path: str | None = None) -> FastAPI:
         version="1.0.0",
     )
 
-    caminho_db = db_path or os.getenv("DB_PATH", os.path.join("dados", "base_canonica.sqlite"))
+    default_db = str(_BASE_APP_DIR / "dados" / "base_canonica.sqlite")
+    caminho_db = db_path or os.getenv("DB_PATH", default_db)
+    if not os.path.exists(caminho_db) and os.path.exists(default_db):
+        caminho_db = default_db
     if os.path.exists(caminho_db):
         configurar_agente(AgenteService(caminho_db))
 
