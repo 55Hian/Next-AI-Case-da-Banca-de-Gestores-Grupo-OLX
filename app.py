@@ -12,8 +12,9 @@ from controller.demo_ui import demo_router
 from controller.pedidos_controller import configurar_agente, router as pedidos_router
 from services.agente_service import AgenteService
 
-load_dotenv()
 _BASE_APP_DIR = Path(__file__).resolve().parent
+load_dotenv(_BASE_APP_DIR / ".env")
+load_dotenv()
 
 
 def criar_app(db_path: str | None = None) -> FastAPI:
