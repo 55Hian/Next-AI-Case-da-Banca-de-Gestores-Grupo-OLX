@@ -12,9 +12,10 @@ from tratamento.normalizadores import normalizar_texto
 
 _SUFIXOS_RE = re.compile(r"\b(ltda|s\.?a\.?|me|epp|eireli|ss)\b", flags=re.IGNORECASE)
 _CANDIDATO_RE = re.compile(
-    r"(?:para\s+a\s+|para\s+o\s+|para\s+|pra\s+a\s+|pra\s+|da\s+|do\s+|fornecedor\s+)"
+    r"(?:pagamento\s+da\s+|pagamento\s+do\s+|pagamento\s+para\s+a\s+|pagamento\s+para\s+|"
+    r"para\s+a\s+|para\s+o\s+|para\s+|pra\s+a\s+|pra\s+|da\s+|do\s+|fornecedor\s+)"
     r"([A-Za-zÀ-ÿ0-9&\.\- ]{3,65}?)"
-    r"(?=[?,!.\(\)]|\s+(?:do\s+\d|de\s+\d|em\s+\d|no\s+valor|que\s+saiu|feito\s+em|paga\s+em|pago\s+em|referente|de\s+(?:janeiro|fevereiro|mar[çc]o|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)|foi\s+|$))",
+    r"(?=[,?!.\(\)]|\s+(?:do\s+\d|de\s+\d|em\s+\d|no\s+valor|que\s+saiu|feito\s+em|paga\s+em|pago\s+em|referente|de\s+(?:janeiro|fevereiro|mar[çc]o|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)|foi\s+|$))",
     flags=re.IGNORECASE,
 )
 
@@ -51,7 +52,7 @@ class NormalizadorFornecedor:
         self._nomes_ordenados = sorted(self._nomes_norm, key=len, reverse=True)
 
     def identificar(
-        self, texto: str, cnpj: Optional[str] = None, limiar_fuzzy: float = 82.0
+        self, texto: str, cnpj: Optional[str] = None, limiar_fuzzy: float = 86.0
     ) -> Optional[MatchFornecedor]:
         """Identifica o fornecedor oficial a partir de CNPJ ou texto livre."""
         # 1. Match exato por CNPJ
@@ -68,10 +69,18 @@ class NormalizadorFornecedor:
                 return MatchFornecedor(r, rn, c, cc, 100.0, "nome_exato")
 
         # 3. Extrai trechos candidatos após preposições ("da ...", "para ...", "fornecedor ...")
-        candidatos = [normalizar_texto(m.group(1)) for m in _CANDIDATO_RE.finditer(texto)]
-        candidatos = [c for c in candidatos if len(c) >= 4]
+        candidatos = []
+        for m in _CANDIDATO_RE.finditer(texto):
+            c = normalizar_texto(m.group(1))
+            c = re.sub(
+                r"^(?:comprovante\s+)?(?:do\s+|da\s+)?(?:pagamento\s+)?(?:da|do|para\s+a|para\s+o|para|pra\s+a|pra)\s+",
+                "",
+                c,
+            )
+            if len(c) >= 4:
+                candidatos.append(c)
 
-        # Match exato sem sufixo societário (ex: "Sirius Comunicação")
+        # Match exato sem sufixo societário (somente se o núcleo completo existir no cadastro)
         for cand in candidatos:
             cand_sem = re.sub(r"\s+", " ", _SUFIXOS_RE.sub("", cand)).strip()
             if cand_sem in self._nomes_sem_sufixo:
@@ -79,10 +88,11 @@ class NormalizadorFornecedor:
                 r, rn, c, cc = self._por_norm[rn]
                 return MatchFornecedor(r, rn, c, cc, 96.0, "nome_sem_sufixo")
 
-        # 4. Fuzzy matching (RapidFuzz) nos candidatos extraídos
+        # 4. Fuzzy matching estrito (fuzz.ratio) nos candidatos extraídos para corrigir erros de grafia
+        # Evita falsos positivos por palavras genéricas ("Construções", "Serviços", "Telecom")
         melhor: Optional[MatchFornecedor] = None
         for cand in candidatos:
-            res = process.extractOne(cand, self._nomes_norm, scorer=fuzz.WRatio)
+            res = process.extractOne(cand, self._nomes_norm, scorer=fuzz.ratio)
             if res and res[1] >= limiar_fuzzy:
                 rn = res[0]
                 score = float(res[1])
@@ -90,14 +100,4 @@ class NormalizadorFornecedor:
                     r, rn, c, cc = self._por_norm[rn]
                     melhor = MatchFornecedor(r, rn, c, cc, round(score, 1), "fuzzy_candidato")
 
-        if melhor:
-            return melhor
-
-        # 5. Fallback: partial_ratio contra o texto inteiro (para frases sem preposição padrão)
-        res_full = process.extractOne(norm_texto, self._nomes_norm, scorer=fuzz.partial_ratio)
-        if res_full and res_full[1] >= 88.0:
-            rn = res_full[0]
-            r, rn, c, cc = self._por_norm[rn]
-            return MatchFornecedor(r, rn, c, cc, round(float(res_full[1]), 1), "fuzzy_texto")
-
-        return None
+        return melhor
