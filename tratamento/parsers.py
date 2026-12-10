@@ -51,6 +51,10 @@ EXCEL_COL_MAP = {
 }
 
 _AMP_RE = re.compile(r"&(?!amp;|lt;|gt;|quot;|apos;|#\d+;|#x[0-9a-fA-F]+;)")
+_XML_BLOCK_RE = re.compile(
+    r"(<pagamento\b.*?</pagamento>|<Registro\b.*?</Registro>)",
+    flags=re.DOTALL,
+)
 
 
 def _montar_registro(
@@ -129,17 +133,27 @@ def parse_xml_file(filepath: str, stats: Counter) -> List[Dict[str, Any]]:
     try:
         root = etree.fromstring(sanitized.encode("utf-8"), parser=parser)
     except etree.XMLSyntaxError:
-        stats["xml_arquivos_irrecuperaveis"] += 1
-        return []
+        root = None
 
-    if parser.error_log:
+    elementos = []
+    if root is not None and not parser.error_log:
+        elementos = list(root)
+    else:
+        # Arquivo malformado/truncado: recupera bloco a bloco para não perder registros válidos
         stats["xml_arquivos_recuperados"] += 1
+        for m in _XML_BLOCK_RE.finditer(sanitized):
+            try:
+                bloco = etree.fromstring(
+                    m.group(1).encode("utf-8"),
+                    parser=etree.XMLParser(recover=True, encoding="utf-8"),
+                )
+                if bloco is not None:
+                    elementos.append(bloco)
+            except etree.XMLSyntaxError:
+                stats["xml_blocos_irrecuperaveis"] += 1
 
     registros: List[Dict[str, Any]] = []
-    if root is None:
-        return registros
-
-    for el in root:
+    for el in elementos:
         tag = el.tag if isinstance(el.tag, str) else ""
         if tag == "pagamento":
             fav_el = el.find("favorecido")
