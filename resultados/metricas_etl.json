@@ -1,0 +1,46 @@
+{
+  "arquivos": {
+    "xml": 100,
+    "txt": 50,
+    "excel": 25
+  },
+  "total_registros_validos_pre_dedup": 149015,
+  "total_pagamentos_unicos_canonicos": 147175,
+  "cadastros": {
+    "centros_de_custo": 54,
+    "fornecedores": 1805,
+    "solicitantes": 24
+  },
+  "tempo_segundos": 11.51,
+  "estatisticas_qualidade": {
+    "duplicatas_deduplicadas": 1840,
+    "excel_abas_ignoradas": 9,
+    "excel_abas_lidas": 49,
+    "excel_brutos": 50040,
+    "excel_cc_ausente": 503,
+    "excel_cnpj_invalido": 1087,
+    "excel_data_invalida": 619,
+    "excel_protocolo_invalido": 329,
+    "excel_validos": 49711,
+    "excel_valor_invalido": 640,
+    "segunda_via_priorizada": 499,
+    "txt_arquivos_latin1": 8,
+    "txt_brutos": 49944,
+    "txt_cc_ausente": 558,
+    "txt_cnpj_invalido": 1084,
+    "txt_data_invalida": 576,
+    "txt_linhas_descartadas": 80,
+    "txt_protocolo_invalido": 319,
+    "txt_validos": 49625,
+    "txt_valor_invalido": 652,
+    "xml_amp_corrigidos": 422,
+    "xml_arquivos_recuperados": 7,
+    "xml_brutos": 49990,
+    "xml_cc_ausente": 495,
+    "xml_cnpj_invalido": 1006,
+    "xml_data_invalida": 598,
+    "xml_protocolo_invalido": 311,
+    "xml_validos": 49679,
+    "xml_valor_invalido": 619
+  }
+}

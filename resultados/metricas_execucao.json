@@ -1,0 +1,35 @@
+{
+  "treino_200": {
+    "total": 200,
+    "acuracia_acao": 100.0,
+    "acuracia_arquivo": 100.0,
+    "acuracia_protocolo_enviar_escalar": 100.0,
+    "erros_graves_compliance": 0
+  },
+  "predicoes_7800": {
+    "total_gerado": 7800,
+    "distribuicao_acoes": {
+      "enviar": 3894,
+      "pedir_informacao": 1942,
+      "escalar": 1964
+    },
+    "distribuicao_regras": {
+      "Regras 2 e 4 (Autorizado + Mascarado)": 3602,
+      "Regra 3 (Múltiplos pagamentos)": 967,
+      "Regra 6 (Informação mínima — Etapa 4)": 975,
+      "Regra 2 (Área não autorizada → HITL)": 974,
+      "Regra 5 (Sem comprovante)": 795,
+      "Regra 1 (Folha autorizada)": 292,
+      "Regra 1 (Folha restrita → HITL)": 195
+    },
+    "violacoes_seguranca_regra4": 0,
+    "arquivo_saida": "resultados\\predicoes.csv"
+  },
+  "uso_llm": {
+    "provider": "none",
+    "chamadas": 0,
+    "tokens_entrada": 0,
+    "tokens_saida": 0
+  },
+  "tempo_total_segundos": 36.72
+}
