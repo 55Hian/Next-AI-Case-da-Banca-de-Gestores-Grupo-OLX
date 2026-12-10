@@ -1,0 +1,393 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1480" width="1120" height="1480">
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", Arial, Helvetica, sans-serif; }
+      .title { fill: #0f172a; font-size: 17px; font-weight: 700; }
+      .sec-title { fill: #0f172a; font-size: 13.5px; font-weight: 700; }
+      .lane-alt { fill: #f8fafc; }
+      .lane-line { stroke: #cbd5e1; stroke-width: 1.2; }
+      .lane-title { fill: #0f172a; font-size: 13px; font-weight: 700; }
+      .lane-sub { fill: #64748b; font-size: 11.5px; }
+      .node-manual { fill: #ffffff; stroke: #64748b; stroke-width: 1.6; }
+      .node-api { fill: #e0f2fe; stroke: #0284c7; stroke-width: 1.8; }
+      .node-etl { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.6; }
+      .node-ai { fill: #f3e8ff; stroke: #9333ea; stroke-width: 1.6; }
+      .node-rule { fill: #d1fae5; stroke: #059669; stroke-width: 1.6; }
+      .node-comm { fill: #fef3c7; stroke: #d97706; stroke-width: 1.6; }
+      .node-hitl { fill: #fee2e2; stroke: #dc2626; stroke-width: 1.6; }
+      .node-dec-api { fill: #ffffff; stroke: #0284c7; stroke-width: 1.8; }
+      .node-dec-ai { fill: #ffffff; stroke: #9333ea; stroke-width: 1.8; }
+      .node-dec { fill: #ffffff; stroke: #059669; stroke-width: 1.8; }
+      .conn { fill: #e2e8f0; stroke: #334155; stroke-width: 1.8; }
+      .conn-ask { fill: #fef3c7; stroke: #d97706; stroke-width: 1.8; }
+      .conn-esc { fill: #fee2e2; stroke: #dc2626; stroke-width: 1.8; }
+      .conn-ok { fill: #d1fae5; stroke: #059669; stroke-width: 1.8; }
+      .conn-txt { fill: #0f172a; font-size: 13.5px; font-weight: 700; }
+      .edge { fill: none; stroke: #475569; stroke-width: 1.7; }
+      .edge-yes { fill: none; stroke: #059669; stroke-width: 1.8; }
+      .edge-no { fill: none; stroke: #dc2626; stroke-width: 1.8; }
+      .edge-ask { fill: none; stroke: #d97706; stroke-width: 1.8; }
+      .edge-etl { fill: none; stroke: #2563eb; stroke-width: 1.6; stroke-dasharray: 5 4; }
+      .t-main { fill: #0f172a; font-size: 12.5px; font-weight: 600; }
+      .t-sub { fill: #475569; font-size: 11.5px; }
+      .t-yes { fill: #059669; font-size: 11.5px; font-weight: 700; }
+      .t-no { fill: #dc2626; font-size: 11.5px; font-weight: 700; }
+      .t-ask { fill: #d97706; font-size: 11.5px; font-weight: 700; }
+    </style>
+    <marker id="m-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+    <marker id="m-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+    </marker>
+    <marker id="m-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+    </marker>
+    <marker id="m-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+    </marker>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="1480" fill="#ffffff" />
+
+  <!-- Header & Legend -->
+  <text x="16" y="26" class="title">Fluxo Proposto (TO-BE) — 6 Camadas Segregadas (FastAPI + Agente IA + ETL Isolado + Política + HITL)</text>
+  <g transform="translate(16, 40)">
+    <rect x="0" y="0" width="12" height="12" rx="2" class="node-manual" /><text x="18" y="10" class="t-sub">Manual</text>
+    <rect x="75" y="0" width="12" height="12" rx="2" class="node-api" /><text x="93" y="10" class="t-sub">FastAPI</text>
+    <rect x="155" y="0" width="12" height="12" rx="2" class="node-ai" /><text x="173" y="10" class="t-sub">Agente IA</text>
+    <rect x="248" y="0" width="12" height="12" rx="2" class="node-etl" /><text x="266" y="10" class="t-sub">ETL Isolado</text>
+    <rect x="350" y="0" width="12" height="12" rx="2" class="node-rule" /><text x="368" y="10" class="t-sub">Política (6 Regras)</text>
+    <rect x="492" y="0" width="12" height="12" rx="2" class="node-comm" /><text x="510" y="10" class="t-sub">Comunicação / Pedir Info (P)</text>
+    <rect x="682" y="0" width="12" height="12" rx="2" class="node-hitl" /><text x="700" y="10" class="t-sub">HITL / Escalar (E)</text>
+    <circle cx="838" cy="6" r="7" class="conn" /><text x="852" y="10" class="t-sub">Conectores: (A) (B) (B2) (C) (P) (E)</text>
+  </g>
+
+  <!-- ==================== SEÇÃO 1: ENTRADA & SERVIÇO FASTAPI ==================== -->
+  <text x="16" y="82" class="sec-title">Etapa 1 — Entrada Multicanal, Encapsulamento em Serviço FastAPI e Identificação da Área</text>
+  <g transform="translate(16, 92)">
+    <!-- 2 Lanes: 95 + 125 = 220 -->
+    <rect x="0" y="0" width="1088" height="95" class="lane-alt" />
+    <rect x="0.6" y="0.6" width="1086.8" height="219" fill="none" class="lane-line" />
+    <line x1="135" y1="0" x2="135" y2="220" class="lane-line" />
+    <line x1="0" y1="95" x2="1088" y2="95" class="lane-line" />
+
+    <text x="12" y="42" class="lane-title">1. Solicitante</text>
+    <text x="12" y="58" class="lane-sub">Slack, E-mail,</text>
+    <text x="12" y="73" class="lane-sub">Teams ou CSV</text>
+
+    <text x="12" y="150" class="lane-title">2. FastAPI</text>
+    <text x="12" y="166" class="lane-sub">Gateway API e</text>
+    <text x="12" y="181" class="lane-sub">Orquestração</text>
+
+    <!-- Edges Sec 1 -->
+    <path d="M 270 78 L 270 120" class="edge" marker-end="url(#m-gray)" />
+    <path d="M 380 158 L 430 158" class="edge" marker-end="url(#m-gray)" />
+    <path d="M 662 158 L 712 158" class="edge" marker-end="url(#m-gray)" />
+    <path d="M 964 158 L 1028 158" class="edge" marker-end="url(#m-gray)" />
+
+    <!-- Nodes Sec 1 -->
+    <rect x="160" y="16" width="220" height="62" rx="6" class="node-manual" />
+    <text x="270" y="38" text-anchor="middle" class="t-main">1. Solicitante envia pedido</text>
+    <text x="270" y="55" text-anchor="middle" class="t-sub">No canal original (Slack,</text>
+    <text x="270" y="70" text-anchor="middle" class="t-sub">E-mail, Teams ou CSV)</text>
+
+    <rect x="160" y="122" width="220" height="72" rx="6" class="node-api" />
+    <text x="270" y="144" text-anchor="middle" class="t-main">2a. Encapsula mensagem na API</text>
+    <text x="270" y="161" text-anchor="middle" class="t-sub">Adaptador converte qualquer</text>
+    <text x="270" y="177" text-anchor="middle" class="t-sub">origem no JSON padrão da API</text>
+
+    <rect x="432" y="122" width="230" height="72" rx="6" class="node-api" />
+    <text x="547" y="144" text-anchor="middle" class="t-main">2b. FastAPI recebe pedido</text>
+    <text x="547" y="161" text-anchor="middle" class="t-sub">Endpoint POST /v1/pedidos</text>
+    <text x="547" y="177" text-anchor="middle" class="t-sub">inicia a orquestração</text>
+
+    <rect x="714" y="122" width="250" height="72" rx="6" class="node-api" />
+    <text x="839" y="144" text-anchor="middle" class="t-main">2c. Identifica área do pedido</text>
+    <text x="839" y="161" text-anchor="middle" class="t-sub">Cruza email ou id_slack na aba</text>
+    <text x="839" y="177" text-anchor="middle" class="t-sub">solicitantes (centros_de_custo.xlsx)</text>
+
+    <circle cx="1054" cy="158" r="20" class="conn" />
+    <text x="1054" y="163" text-anchor="middle" class="conn-txt">A</text>
+  </g>
+
+  <!-- ==================== SEÇÃO 2: AGENTE IA + PIPELINE ETL ISOLADO ==================== -->
+  <text x="16" y="346" class="sec-title">Etapa 2 — Interpretação Semântica (Agente IA), Gate Regra 6 e Leitura da Base Canônica (ETL Isolado)</text>
+  <g transform="translate(16, 356)">
+    <!-- 2 Lanes: 150 + 105 = 255 -->
+    <rect x="0" y="0" width="1088" height="150" class="lane-alt" />
+    <rect x="0.6" y="0.6" width="1086.8" height="254" fill="none" class="lane-line" />
+    <line x1="135" y1="0" x2="135" y2="255" class="lane-line" />
+    <line x1="0" y1="150" x2="1088" y2="150" class="lane-line" />
+
+    <text x="12" y="68" class="lane-title">3. Agente de IA</text>
+    <text x="12" y="84" class="lane-sub">NLP, Regra 6 e</text>
+    <text x="12" y="99" class="lane-sub">Consulta Base</text>
+
+    <text x="12" y="196" class="lane-title">4. Pipeline ETL</text>
+    <text x="12" y="212" class="lane-sub">Batch Isolado</text>
+    <text x="12" y="227" class="lane-sub">(Camada Dados)</text>
+
+    <!-- Connector (A) -->
+    <circle cx="166" cy="86" r="20" class="conn" />
+    <text x="166" y="91" text-anchor="middle" class="conn-txt">A</text>
+
+    <!-- Edges Sec 2 -->
+    <path d="M 186 86 L 208 86" class="edge" marker-end="url(#m-gray)" />
+    <path d="M 380 86 L 408 86" class="edge" marker-end="url(#m-gray)" />
+
+    <!-- Gate 4 (Regra 6) NAO -> (P) -->
+    <path d="M 498 38 L 498 20 L 560 20" class="edge-ask" marker-end="url(#m-amber)" />
+    <text x="598" y="24" class="t-ask">NÃO (dados insuficientes — Regra 6) → pedir_informacao</text>
+
+    <path d="M 588 86 L 622 86" class="edge-yes" marker-end="url(#m-green)" />
+    <text x="592" y="78" class="t-yes">SIM</text>
+
+    <path d="M 796 86 L 822 86" class="edge" marker-end="url(#m-gray)" />
+    <path d="M 1002 86 L 1030 86" class="edge" marker-end="url(#m-gray)" />
+
+    <!-- ETL Batch Edges -->
+    <path d="M 420 202 L 452 202" class="edge-etl" marker-end="url(#m-blue)" />
+    <path d="M 730 202 L 762 202" class="edge-etl" marker-end="url(#m-blue)" />
+    <path d="M 912 168 L 912 124" class="edge-etl" marker-end="url(#m-blue)" />
+    <text x="920" y="144" class="t-sub">leitura</text>
+
+    <!-- Nodes Lane 3 -->
+    <rect x="210" y="50" width="170" height="72" rx="6" class="node-ai" />
+    <text x="295" y="72" text-anchor="middle" class="t-main">3. Extrai entidades</text>
+    <text x="295" y="89" text-anchor="middle" class="t-sub">Fornecedor, data real</text>
+    <text x="295" y="105" text-anchor="middle" class="t-sub">(relativa), valor, prot.</text>
+
+    <polygon points="498,38 588,86 498,134 408,86" class="node-dec-ai" />
+    <text x="498" y="77" text-anchor="middle" class="t-main">4. Info mínima</text>
+    <text x="498" y="93" text-anchor="middle" class="t-main">p/ busca?</text>
+    <text x="498" y="109" text-anchor="middle" class="t-sub">(Regra 6)</text>
+
+    <circle cx="578" cy="20" r="15" class="conn-ask" />
+    <text x="578" y="25" text-anchor="middle" class="conn-txt">P</text>
+
+    <rect x="624" y="50" width="172" height="72" rx="6" class="node-ai" />
+    <text x="710" y="72" text-anchor="middle" class="t-main">5. Normaliza forn.</text>
+    <text x="710" y="89" text-anchor="middle" class="t-sub">Corrige grafia usando</text>
+    <text x="710" y="105" text-anchor="middle" class="t-sub">aba fornecedores</text>
+
+    <rect x="824" y="50" width="178" height="72" rx="6" class="node-ai" />
+    <text x="913" y="72" text-anchor="middle" class="t-main">6. Consulta Base</text>
+    <text x="913" y="89" text-anchor="middle" class="t-sub">Filtra pagamentos</text>
+    <text x="913" y="105" text-anchor="middle" class="t-sub">candidatos do pedido</text>
+
+    <circle cx="1054" cy="86" r="20" class="conn" />
+    <text x="1054" y="91" text-anchor="middle" class="conn-txt">B</text>
+
+    <!-- Nodes Lane 4 (ETL Isolated) -->
+    <rect x="150" y="168" width="270" height="68" rx="6" class="node-etl" />
+    <text x="285" y="191" text-anchor="middle" class="t-main">ETL-1. Ingere 175 arquivos</text>
+    <text x="285" y="209" text-anchor="middle" class="t-sub">100 XML (v1/v2), 50 TXT, 25 XLSX</text>
+    <text x="285" y="225" text-anchor="middle" class="t-sub">com tratamento de encodings</text>
+
+    <rect x="454" y="168" width="276" height="68" rx="6" class="node-etl" />
+    <text x="592" y="191" text-anchor="middle" class="t-main">ETL-2. Limpa e Padroniza</text>
+    <text x="592" y="209" text-anchor="middle" class="t-sub">Data ISO, valor numérico, CNPJ, forma</text>
+    <text x="592" y="225" text-anchor="middle" class="t-sub">+ gera Relatório de Qualidade</text>
+
+    <rect x="764" y="168" width="308" height="68" rx="6" class="node-etl" />
+    <text x="918" y="191" text-anchor="middle" class="t-main">ETL-3. Deduplica → Base Canônica</text>
+    <text x="918" y="209" text-anchor="middle" class="t-sub">Agrupa cópias por protocolo e prioriza</text>
+    <text x="918" y="225" text-anchor="middle" class="t-sub">sempre a 2ª via (mais recente)</text>
+  </g>
+
+  <!-- ==================== SEÇÃO 3: MOTOR DE POLÍTICA (PARTE A: R5, R3, CC) ==================== -->
+  <text x="16" y="646" class="sec-title">Etapa 3A — Motor de Política Determinístico: Existência (Regra 5), Unicidade (Regra 3) e Centro de Custo</text>
+  <g transform="translate(16, 656)">
+    <rect x="0" y="0" width="1088" height="220" class="lane-alt" />
+    <rect x="0.6" y="0.6" width="1086.8" height="219" fill="none" class="lane-line" />
+    <line x1="135" y1="0" x2="135" y2="220" class="lane-line" />
+
+    <text x="12" y="98" class="lane-title">5. Política</text>
+    <text x="12" y="114" class="lane-sub">Regras 5, 3 e</text>
+    <text x="12" y="129" class="lane-sub">Fallback de CC</text>
+
+    <!-- Connector (B) -->
+    <circle cx="166" cy="80" r="20" class="conn" />
+    <text x="166" y="85" text-anchor="middle" class="conn-txt">B</text>
+
+    <!-- Edges Sec 3A -->
+    <path d="M 186 80 L 218 80" class="edge" marker-end="url(#m-gray)" />
+    <path d="M 318 128 L 318 164" class="edge-no" marker-end="url(#m-red)" />
+    <text x="328" y="154" class="t-no">NÃO (0 reg. — Regra 5)</text>
+
+    <path d="M 418 80 L 468 80" class="edge-yes" marker-end="url(#m-green)" />
+    <text x="424" y="72" class="t-yes">SIM</text>
+
+    <path d="M 568 128 L 568 164" class="edge-ask" marker-end="url(#m-amber)" />
+    <text x="578" y="154" class="t-ask">NÃO (&gt;1 pag. — Regra 3)</text>
+
+    <path d="M 668 80 L 718 80" class="edge-yes" marker-end="url(#m-green)" />
+    <text x="674" y="72" class="t-yes">SIM (1)</text>
+
+    <path d="M 818 128 L 818 148" class="edge-ask" marker-end="url(#m-amber)" />
+    <text x="826" y="142" class="t-ask">NÃO (vazio)</text>
+    <path d="M 922 180 L 1054 180 L 1054 102" class="edge" marker-end="url(#m-gray)" />
+
+    <path d="M 918 80 L 1030 80" class="edge-yes" marker-end="url(#m-green)" />
+    <text x="926" y="72" class="t-yes">SIM (usa CC)</text>
+
+    <!-- Nodes Sec 3A -->
+    <polygon points="318,32 418,80 318,128 218,80" class="node-dec" />
+    <text x="318" y="70" text-anchor="middle" class="t-main">7. Encontrou algum</text>
+    <text x="318" y="86" text-anchor="middle" class="t-main">comprovante?</text>
+    <text x="318" y="102" text-anchor="middle" class="t-sub">(Regra 5)</text>
+
+    <circle cx="318" cy="184" r="18" class="conn-esc" />
+    <text x="318" y="189" text-anchor="middle" class="conn-txt">E</text>
+
+    <polygon points="568,32 668,80 568,128 468,80" class="node-dec" />
+    <text x="568" y="70" text-anchor="middle" class="t-main">8. É um único</text>
+    <text x="568" y="86" text-anchor="middle" class="t-main">pagamento?</text>
+    <text x="568" y="102" text-anchor="middle" class="t-sub">(Regra 3)</text>
+
+    <circle cx="568" cy="184" r="18" class="conn-ask" />
+    <text x="568" y="189" text-anchor="middle" class="conn-txt">P</text>
+
+    <polygon points="818,32 918,80 818,128 718,80" class="node-dec" />
+    <text x="818" y="70" text-anchor="middle" class="t-main">9. Comprovante</text>
+    <text x="818" y="86" text-anchor="middle" class="t-main">informa CC?</text>
+    <text x="818" y="102" text-anchor="middle" class="t-sub">(Regra 2)</text>
+
+    <rect x="714" y="150" width="208" height="58" rx="6" class="node-rule" />
+    <text x="818" y="173" text-anchor="middle" class="t-main">9b. Busca CC padrão</text>
+    <text x="818" y="191" text-anchor="middle" class="t-sub">aba fornecedores (Excel)</text>
+
+    <circle cx="1054" cy="80" r="20" class="conn" />
+    <text x="1054" y="85" text-anchor="middle" class="conn-txt">B2</text>
+  </g>
+
+  <!-- ==================== SEÇÃO 3B: MOTOR DE POLÍTICA (PERMISSÃO R2, FOLHA R1, MÁSCARA R4) ==================== -->
+  <text x="16" y="910" class="sec-title">Etapa 3B — Motor de Política Determinístico: Permissão de Área (Regra 2), Folha (Regra 1) e Máscara (Regra 4)</text>
+  <g transform="translate(16, 920)">
+    <rect x="0.6" y="0.6" width="1086.8" height="224" fill="none" class="lane-line" />
+    <line x1="135" y1="0" x2="135" y2="225" class="lane-line" />
+
+    <text x="12" y="100" class="lane-title">5. Política</text>
+    <text x="12" y="116" class="lane-sub">Regras 2, 1 e 4</text>
+    <text x="12" y="131" class="lane-sub">(Compliance)</text>
+
+    <!-- Connector (B2) -->
+    <circle cx="166" cy="76" r="20" class="conn" />
+    <text x="166" y="81" text-anchor="middle" class="conn-txt">B2</text>
+
+    <!-- Edges Sec 3B (Zero Crossings!) -->
+    <path d="M 186 76 L 224 76" class="edge" marker-end="url(#m-gray)" />
+
+    <!-- 10 SIM -> straight RIGHT to 12 -->
+    <path d="M 434 76 L 760 76" class="edge-yes" marker-end="url(#m-green)" />
+    <text x="455" y="67" class="t-yes">SIM — Área autorizada (Regra 2, inclui RH na folha)</text>
+
+    <!-- 10 NAO -> DOWN to 11 -->
+    <path d="M 330 124 L 330 164 L 418 164" class="edge-ask" marker-end="url(#m-amber)" />
+    <text x="338" y="154" class="t-ask">NÃO</text>
+
+    <!-- 11 SIM -> RIGHT then UP into 12 -->
+    <path d="M 642 164 L 875 164 L 875 114" class="edge-yes" marker-end="url(#m-green)" />
+    <text x="654" y="155" class="t-yes">SIM (Exceção Folha: Finanças)</text>
+
+    <!-- 11 NAO -> (E) -->
+    <path d="M 530 206 L 530 212 L 626 212" class="edge-no" marker-end="url(#m-red)" />
+
+    <!-- Wait: let's route 12 -> (C) -->
+    <path d="M 988 76 L 1030 76" class="edge-yes" marker-end="url(#m-green)" />
+    <text x="992" y="68" class="t-yes">enviar</text>
+
+    <!-- Nodes Sec 3B -->
+    <polygon points="330,28 434,76 330,124 226,76" class="node-dec" />
+    <text x="330" y="66" text-anchor="middle" class="t-main">10. Área do pedido</text>
+    <text x="330" y="82" text-anchor="middle" class="t-main">é Área Dona do CC?</text>
+    <text x="330" y="98" text-anchor="middle" class="t-sub">(Regra 2)</text>
+
+    <polygon points="530,122 642,164 530,206 418,164" class="node-dec" />
+    <text x="530" y="156" text-anchor="middle" class="t-main">11. É Folha (CC-RH-02)</text>
+    <text x="530" y="172" text-anchor="middle" class="t-sub">pedida por Finanças? (R1)</text>
+
+    <!-- (E) connector cleanly placed to the left-bottom of 11? No, right below 10 at x=255! Wait: 11 left tip is 418, 10 bottom is 124 -> route 11 NÃO straight to x=675, y=200? Let's put (E) at cx=250, cy=178! No crossing! Wait: 10->11 goes (330,124)->(330,164)->(418,164). So x=530 going straight DOWN to y=218 then RIGHT to (E) at cx=650, cy=205 crosses nothing! Let's verify: 11 SIM is at y=164, y=205 is BELOW it! -->
+    <circle cx="645" cy="204" r="16" class="conn-esc" />
+    <text x="645" y="209" text-anchor="middle" class="conn-txt">E</text>
+    <text x="670" y="208" class="t-no">NÃO → escalar (Regras 1 e 2)</text>
+
+    <rect x="762" y="40" width="226" height="72" rx="6" class="node-rule" />
+    <text x="875" y="62" text-anchor="middle" class="t-main">12. Mascara dados (R4)</text>
+    <text x="875" y="79" text-anchor="middle" class="t-sub">Exibe máx. 4 dígitos da conta</text>
+    <text x="875" y="95" text-anchor="middle" class="t-sub">e omite cód. barras de boleto</text>
+
+    <circle cx="1054" cy="76" r="20" class="conn-ok" />
+    <text x="1054" y="81" text-anchor="middle" class="conn-txt">C</text>
+  </g>
+
+  <!-- ==================== SEÇÃO 4: HITL, REDAÇÃO E ENTREGA VIA FASTAPI ==================== -->
+  <text x="16" y="1180" class="sec-title">Etapa 4 — Fila Humana (HITL), Redação do Rascunho (Agente IA), Auditoria (FastAPI) e Retorno ao Solicitante</text>
+  <g transform="translate(16, 1190)">
+    <!-- 3 Lanes: 90 + 95 + 90 = 275 -->
+    <rect x="0" y="0" width="1088" height="90" class="lane-alt" />
+    <rect x="0" y="185" width="1088" height="90" class="lane-alt" />
+    <rect x="0.6" y="0.6" width="1086.8" height="274" fill="none" class="lane-line" />
+    <line x1="135" y1="0" x2="135" y2="275" class="lane-line" />
+    <line x1="0" y1="90" x2="1088" y2="90" class="lane-line" />
+    <line x1="0" y1="185" x2="1088" y2="185" class="lane-line" />
+
+    <text x="12" y="40" class="lane-title">1. Solicitante /</text>
+    <text x="12" y="56" class="lane-title">2. FastAPI</text>
+    <text x="12" y="72" class="lane-sub">Entrega e Log</text>
+
+    <text x="12" y="132" class="lane-title">3. Agente de IA</text>
+    <text x="12" y="148" class="lane-sub">Comunicação</text>
+
+    <text x="12" y="226" class="lane-title">6. Financeiro</text>
+    <text x="12" y="242" class="lane-sub">Human-in-Loop</text>
+
+    <!-- Connectors incoming -->
+    <circle cx="166" cy="115" r="16" class="conn-ok" />
+    <text x="166" y="120" text-anchor="middle" class="conn-txt">C</text>
+    <text x="194" y="107" class="t-yes">ação: enviar (mascarado)</text>
+
+    <circle cx="166" cy="158" r="16" class="conn-ask" />
+    <text x="166" y="163" text-anchor="middle" class="conn-txt">P</text>
+    <text x="194" y="150" class="t-ask">ação: pedir_informacao</text>
+
+    <circle cx="166" cy="230" r="16" class="conn-esc" />
+    <text x="166" y="235" text-anchor="middle" class="conn-txt">E</text>
+
+    <!-- Edges Sec 4 -->
+    <path d="M 182 115 L 555 115" class="edge-yes" marker-end="url(#m-green)" />
+    <path d="M 182 158 L 555 158" class="edge-ask" marker-end="url(#m-amber)" />
+    <path d="M 182 230 L 210 230" class="edge-no" marker-end="url(#m-red)" />
+    <path d="M 520 230 L 675 230 L 675 174" class="edge-no" marker-end="url(#m-red)" />
+    <text x="530" y="222" class="t-no">aviso escalonamento</text>
+
+    <!-- 14 -> 15 -> 16 -->
+    <path d="M 795 138 L 838 138 L 838 78" class="edge" marker-end="url(#m-gray)" />
+    <path d="M 880 45 L 906 45" class="edge" marker-end="url(#m-gray)" />
+
+    <!-- Nodes Sec 4 -->
+    <rect x="212" y="196" width="308" height="68" rx="6" class="node-hitl" />
+    <text x="366" y="218" text-anchor="middle" class="t-main">13 (HITL). Fila de Escalonamento</text>
+    <text x="366" y="235" text-anchor="middle" class="t-sub">Recebe casos triados (R5, R2, R1) com</text>
+    <text x="366" y="251" text-anchor="middle" class="t-sub">protocolo, arquivo e justificativa prontos</text>
+
+    <rect x="557" y="102" width="238" height="70" rx="6" class="node-ai" />
+    <text x="676" y="124" text-anchor="middle" class="t-main">14. Redige resposta rascunho</text>
+    <text x="676" y="141" text-anchor="middle" class="t-sub">PT-BR cordial (≤ 5 linhas) conforme</text>
+    <text x="676" y="157" text-anchor="middle" class="t-sub">ação (enviar / pedir_info / escalar)</text>
+
+    <rect x="680" y="14" width="200" height="62" rx="6" class="node-api" />
+    <text x="780" y="36" text-anchor="middle" class="t-main">15. FastAPI grava e devolve</text>
+    <text x="780" y="53" text-anchor="middle" class="t-sub">Registra em predicoes.csv e</text>
+    <text x="780" y="68" text-anchor="middle" class="t-sub">retorna payload ao canal</text>
+
+    <rect x="908" y="14" width="166" height="62" rx="6" class="node-comm" />
+    <text x="991" y="36" text-anchor="middle" class="t-main">16. Recebe resposta</text>
+    <text x="991" y="53" text-anchor="middle" class="t-sub">No canal de origem</text>
+    <text x="991" y="68" text-anchor="middle" class="t-sub">(Slack/E-mail/Teams)</text>
+  </g>
+</svg>

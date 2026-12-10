@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 790" width="1120" height="790">
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", Arial, Helvetica, sans-serif; }
+      .title { fill: #0f172a; font-size: 17px; font-weight: 700; }
+      .subtitle { fill: #475569; font-size: 13px; }
+      .sec-title { fill: #0f172a; font-size: 13px; font-weight: 700; }
+      .lane-alt { fill: #f8fafc; }
+      .lane-line { stroke: #cbd5e1; stroke-width: 1.2; }
+      .lane-title { fill: #0f172a; font-size: 13px; font-weight: 700; }
+      .lane-sub { fill: #64748b; font-size: 12px; }
+      .node-manual { fill: #ffffff; stroke: #64748b; stroke-width: 1.6; }
+      .node-comm { fill: #fef3c7; stroke: #d97706; stroke-width: 1.6; }
+      .node-hitl { fill: #fee2e2; stroke: #dc2626; stroke-width: 1.6; }
+      .node-dec { fill: #ffffff; stroke: #475569; stroke-width: 1.8; }
+      .conn { fill: #e2e8f0; stroke: #334155; stroke-width: 1.8; }
+      .conn-txt { fill: #0f172a; font-size: 14px; font-weight: 700; }
+      .edge { fill: none; stroke: #475569; stroke-width: 1.7; }
+      .edge-no { fill: none; stroke: #dc2626; stroke-width: 1.7; }
+      .t-main { fill: #0f172a; font-size: 12.5px; font-weight: 600; }
+      .t-sub { fill: #475569; font-size: 11.5px; }
+      .t-no { fill: #dc2626; font-size: 11.5px; font-weight: 700; }
+      .t-yes { fill: #059669; font-size: 11.5px; font-weight: 700; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="790" fill="#ffffff" />
+
+  <!-- Header -->
+  <text x="16" y="28" class="title">Fluxo Atual (AS-IS) — Processo 100% Manual (11 Etapas)</text>
+  <text x="16" y="48" class="subtitle">3 canais desconectados • 175 arquivos sem índice (150k registros) • Alto risco de compliance e vazamento bancário</text>
+
+  <!-- ==================== PARTE 1: ETAPAS 1 A 6 ==================== -->
+  <text x="16" y="76" class="sec-title">Parte 1 — Recebimento do Pedido, Busca Manual nos 175 Arquivos e Triagem Inicial</text>
+  <g transform="translate(16, 86)">
+    <!-- 3 Swimlanes: 90 + 160 + 90 = 340 -->
+    <rect x="0" y="0" width="1088" height="90" class="lane-alt" />
+    <rect x="0" y="250" width="1088" height="90" class="lane-alt" />
+    <rect x="0.6" y="0.6" width="1086.8" height="339" fill="none" class="lane-line" />
+    <line x1="125" y1="0" x2="125" y2="340" class="lane-line" />
+    <line x1="0" y1="90" x2="1088" y2="90" class="lane-line" />
+    <line x1="0" y1="250" x2="1088" y2="250" class="lane-line" />
+
+    <text x="12" y="42" class="lane-title">1. Solicitante</text>
+    <text x="12" y="58" class="lane-sub">Áreas internas</text>
+
+    <text x="12" y="166" class="lane-title">2. Financeiro</text>
+    <text x="12" y="182" class="lane-sub">100% Manual</text>
+
+    <text x="12" y="292" class="lane-title">3. Fontes</text>
+    <text x="12" y="308" class="lane-sub">Sem padrão</text>
+
+    <!-- Edges Part 1 -->
+    <path d="M 225 74 L 225 112" class="edge" marker-end="url(#arr)" />
+    <path d="M 305 148 L 325 148" class="edge" marker-end="url(#arr)" />
+    <path d="M 405 184 L 405 266" class="edge" marker-end="url(#arr)" />
+    <path d="M 485 148 L 505 148" class="edge" marker-end="url(#arr)" />
+    <path d="M 585 184 L 585 266" class="edge" marker-end="url(#arr)" />
+    <path d="M 665 148 L 685 148" class="edge" marker-end="url(#arr)" />
+    <path d="M 825 148 L 855 148" class="edge" marker-end="url(#arr)" />
+    <text x="828" y="140" class="t-yes">SIM</text>
+    <path d="M 995 148 L 1030 148" class="edge" marker-end="url(#arr)" />
+    <text x="998" y="140" class="t-yes">SIM</text>
+
+    <!-- Manual exceptions -->
+    <path d="M 756 188 L 756 226" class="edge-no" marker-end="url(#arr-red)" />
+    <text x="764" y="220" class="t-no">0 → investiga</text>
+
+    <path d="M 926 188 L 926 226" class="edge-no" marker-end="url(#arr-red)" />
+    <text x="934" y="220" class="t-no">&gt;1 → pergunta</text>
+
+    <!-- Nodes Lane 1 -->
+    <rect x="145" y="14" width="160" height="60" rx="6" class="node-manual" />
+    <text x="225" y="36" text-anchor="middle" class="t-main">1. Envia pedido</text>
+    <text x="225" y="54" text-anchor="middle" class="t-sub">Slack, E-mail ou CSV</text>
+
+    <!-- Nodes Lane 2 -->
+    <rect x="145" y="114" width="160" height="68" rx="6" class="node-manual" />
+    <text x="225" y="136" text-anchor="middle" class="t-main">2. Lê texto livre</text>
+    <text x="225" y="153" text-anchor="middle" class="t-sub">Deduz fornecedor,</text>
+    <text x="225" y="169" text-anchor="middle" class="t-sub">datas e erros de grafia</text>
+
+    <rect x="327" y="114" width="158" height="68" rx="6" class="node-manual" />
+    <text x="406" y="136" text-anchor="middle" class="t-main">3. Checa solicitante</text>
+    <text x="406" y="153" text-anchor="middle" class="t-sub">Abre Excel p/ achar</text>
+    <text x="406" y="169" text-anchor="middle" class="t-sub">área de quem pediu</text>
+
+    <rect x="507" y="114" width="158" height="68" rx="6" class="node-manual" />
+    <text x="586" y="136" text-anchor="middle" class="t-main">4. Garimpa arquivos</text>
+    <text x="586" y="153" text-anchor="middle" class="t-sub">Abre 175 XML/TXT/</text>
+    <text x="586" y="169" text-anchor="middle" class="t-sub">XLSX sem índice</text>
+
+    <polygon points="756,108 825,148 756,188 687,148" class="node-dec" />
+    <text x="756" y="144" text-anchor="middle" class="t-main">5. Achou</text>
+    <text x="756" y="160" text-anchor="middle" class="t-sub">registro?</text>
+
+    <polygon points="926,108 995,148 926,188 857,148" class="node-dec" />
+    <text x="926" y="144" text-anchor="middle" class="t-main">6. Único</text>
+    <text x="926" y="160" text-anchor="middle" class="t-sub">pag.?</text>
+
+    <!-- Connector (A) -->
+    <circle cx="1054" cy="148" r="20" class="conn" />
+    <text x="1054" y="153" text-anchor="middle" class="conn-txt">A</text>
+
+    <!-- Nodes Lane 3 -->
+    <rect x="305" y="268" width="200" height="58" rx="6" class="node-manual" />
+    <text x="405" y="292" text-anchor="middle" class="t-main">centros_de_custo.xlsx</text>
+    <text x="405" y="310" text-anchor="middle" class="t-sub">54 CCs • 1.805 forn. • 24 solic.</text>
+
+    <rect x="520" y="268" width="230" height="58" rx="6" class="node-manual" />
+    <text x="635" y="292" text-anchor="middle" class="t-main">175 arquivos (150k registros)</text>
+    <text x="635" y="310" text-anchor="middle" class="t-sub">XML, TXT, XLSX com erros</text>
+  </g>
+
+  <!-- ==================== PARTE 2: ETAPAS 7 A 11 ==================== -->
+  <text x="16" y="462" class="sec-title">Parte 2 — Conferência Manual de 2ª Via, Política de Compliance, Mascaramento e Retorno</text>
+  <g transform="translate(16, 472)">
+    <!-- 2 Swimlanes: 110 + 185 = 295 -->
+    <rect x="0" y="0" width="1088" height="105" class="lane-alt" />
+    <rect x="0.6" y="0.6" width="1086.8" height="294" fill="none" class="lane-line" />
+    <line x1="125" y1="0" x2="125" y2="295" class="lane-line" />
+    <line x1="0" y1="105" x2="1088" y2="105" class="lane-line" />
+
+    <text x="12" y="48" class="lane-title">1. Solicitante</text>
+    <text x="12" y="64" class="lane-sub">Áreas internas</text>
+
+    <text x="12" y="196" class="lane-title">2. Financeiro</text>
+    <text x="12" y="212" class="lane-sub">100% Manual</text>
+
+    <!-- Connector (A) -->
+    <circle cx="162" cy="198" r="20" class="conn" />
+    <text x="162" y="203" text-anchor="middle" class="conn-txt">A</text>
+
+    <!-- Edges Part 2 -->
+    <path d="M 182 198 L 204 198" class="edge" marker-end="url(#arr)" />
+    <path d="M 366 198 L 386 198" class="edge" marker-end="url(#arr)" />
+    <path d="M 548 198 L 568 198" class="edge" marker-end="url(#arr)" />
+    <path d="M 730 198 L 750 198" class="edge" marker-end="url(#arr)" />
+    <path d="M 912 198 L 932 198" class="edge" marker-end="url(#arr)" />
+    <path d="M 1005 162 L 1005 86" class="edge" marker-end="url(#arr)" />
+
+    <!-- Nodes Lane 2 -->
+    <rect x="206" y="162" width="160" height="72" rx="6" class="node-manual" />
+    <text x="286" y="185" text-anchor="middle" class="t-main">7. Procura 2ª via</text>
+    <text x="286" y="202" text-anchor="middle" class="t-sub">Checa manualmente</text>
+    <text x="286" y="218" text-anchor="middle" class="t-sub">em outros arquivos</text>
+
+    <rect x="388" y="162" width="160" height="72" rx="6" class="node-manual" />
+    <text x="468" y="185" text-anchor="middle" class="t-main">8. Busca CC / Forn.</text>
+    <text x="468" y="202" text-anchor="middle" class="t-sub">Se CC vazio, abre aba</text>
+    <text x="468" y="218" text-anchor="middle" class="t-sub">fornecedores no Excel</text>
+
+    <rect x="570" y="162" width="160" height="72" rx="6" class="node-hitl" />
+    <text x="650" y="185" text-anchor="middle" class="t-main">9. Checa Política</text>
+    <text x="650" y="202" text-anchor="middle" class="t-sub">Risco alto de erro em</text>
+    <text x="650" y="218" text-anchor="middle" class="t-sub">Folha ou Área Dona</text>
+
+    <rect x="752" y="162" width="160" height="72" rx="6" class="node-hitl" />
+    <text x="832" y="185" text-anchor="middle" class="t-main">10. Mascara manual</text>
+    <text x="832" y="202" text-anchor="middle" class="t-sub">Risco de vazar conta</text>
+    <text x="832" y="218" text-anchor="middle" class="t-sub">ou código de barras</text>
+
+    <rect x="934" y="162" width="142" height="72" rx="6" class="node-comm" />
+    <text x="1005" y="185" text-anchor="middle" class="t-main">Redige e envia</text>
+    <text x="1005" y="202" text-anchor="middle" class="t-sub">Responde manual</text>
+    <text x="1005" y="218" text-anchor="middle" class="t-sub">sem log de auditoria</text>
+
+    <!-- Node Lane 1 -->
+    <rect x="915" y="20" width="160" height="64" rx="6" class="node-comm" />
+    <text x="995" y="42" text-anchor="middle" class="t-main">11. Recebe retorno</text>
+    <text x="995" y="60" text-anchor="middle" class="t-sub">SLA lento/imprevisível</text>
+    <text x="995" y="75" text-anchor="middle" class="t-sub">sem rastreabilidade</text>
+  </g>
+</svg>
