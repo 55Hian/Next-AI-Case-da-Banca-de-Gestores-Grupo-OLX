@@ -114,7 +114,7 @@ def extrair_entidades(texto: str, data_hora_ref: Optional[str] = None) -> Entida
             except ValueError:
                 pass
         else:
-            # Valor exato (R$ 1.234,56 ou 27.907,02 ou 756,90)
+            # Valor exato com centavos (R$ 1.234,56 ou 27.907,02 ou 756,90)
             m_val = re.search(
                 r"(?:r\$\s*)?(\d{1,3}(?:\.\d{3})+,\d{2}|\d+,\d{2})",
                 norm,
@@ -125,6 +125,19 @@ def extrair_entidades(texto: str, data_hora_ref: Optional[str] = None) -> Entida
                     ent.valor = round(float(raw_v), 2)
                 except ValueError:
                     pass
+            else:
+                # Valor inteiro explícito sem centavos (ex: "R$ 43", "valor de 43", "500 reais")
+                m_int = re.search(
+                    r"(?:r\$\s*|valor\s+de\s+(?:r\$\s*)?)(\d{1,3}(?:\.\d{3})+|\d+)(?!\s*(?:/|-|de\s+[a-z]))|"
+                    r"\b(\d{1,3}(?:\.\d{3})+|\d+)\s*reais\b",
+                    norm,
+                )
+                if m_int:
+                    raw_i = (m_int.group(1) or m_int.group(2)).replace(".", "")
+                    try:
+                        ent.valor = round(float(raw_i), 2)
+                    except ValueError:
+                        pass
 
     # 5. Data exata: YYYY-MM-DD
     m_iso = re.search(r"\b(20\d{2})-(\d{2})-(\d{2})\b", norm)

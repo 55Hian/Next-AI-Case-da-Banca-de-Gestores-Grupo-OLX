@@ -139,3 +139,16 @@ def test_api_todas_as_regras(tmp_path: Path) -> None:
     )
     assert d_none.acao == "escalar"
     assert d_none.protocolo == ""
+
+    # 6. Regra 5 (regressão): Folha com valor inteiro divergente ("R$ 43.") -> escalar, nunca enviar
+    d_val_errado = processar_pedido_unitario(
+        PedidoRequest(
+            id_pedido="T-7",
+            canal="demo",
+            email="renata@example.com",
+            texto="Oi, preciso do comprovante do pagamento da folha de outubro, no valor de R$ 43.",
+        ),
+        agente=agente,
+    )
+    assert d_val_errado.acao == "escalar"
+    assert d_val_errado.protocolo == ""
