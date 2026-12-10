@@ -19,15 +19,17 @@ class EntidadesPedido:
     valor: Optional[float] = None
     valor_aproximado: bool = False
     forma: Optional[str] = None
+    eh_folha: bool = False
     texto_limpo: str = ""
 
     def tem_filtro_alem_fornecedor(self) -> bool:
-        """Indica se há protocolo, data, mês ou valor além do fornecedor."""
+        """Indica se há protocolo, data, mês, valor ou folha além do fornecedor."""
         return any([
             self.protocolo is not None,
             self.data_exata is not None,
             self.mes_referencia is not None,
             self.valor is not None,
+            self.eh_folha,
         ])
 
 
@@ -77,7 +79,9 @@ def extrair_entidades(texto: str, data_hora_ref: Optional[str] = None) -> Entida
     if m_cnpj:
         ent.cnpj = normalizar_cnpj(m_cnpj.group(0))
 
-    # 3. Forma de pagamento
+    # 3. Forma de pagamento e menção a Folha de Pagamento (CC-RH-02)
+    if re.search(r"\bfolha\b", norm):
+        ent.eh_folha = True
     if re.search(r"\bpix\b", norm):
         ent.forma = "PIX"
     elif re.search(r"\bted\b", norm):
