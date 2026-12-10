@@ -51,7 +51,10 @@ DEMO_HTML = """<!DOCTYPE html>
         <h1>Agente de Comprovantes de Pagamento</h1>
         <div class="sub">Demonstração interativa — Serviço FastAPI + Agente Híbrido + Motor de Política (6 Regras)</div>
       </div>
-      <a href="/docs" class="pill-link" target="_blank">Abrir Swagger API (/docs)</a>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <span id="llm-status" class="pill-link" style="color:#475569;">Verificando LLM...</span>
+        <a href="/docs" class="pill-link" target="_blank">Abrir Swagger API (/docs)</a>
+      </div>
     </header>
 
     <div class="card">
@@ -81,7 +84,13 @@ DEMO_HTML = """<!DOCTYPE html>
         <button class="btn-preset" onclick="usarExemplo(4)">4. Escalar (Sem Comprovante)</button>
       </div>
 
-      <button class="btn-primary" onclick="processar()">Processar Pedido</button>
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:8px;">
+        <label style="display:inline-flex; align-items:center; gap:6px; margin:0; cursor:pointer;">
+          <input id="forcar-llm" type="checkbox" style="width:auto;" />
+          <span>Usar LLM em Nuvem na interpretação e redação (se configurada no <code>.env</code>)</span>
+        </label>
+        <button class="btn-primary" onclick="processar()">Processar Pedido</button>
+      </div>
     </div>
 
     <div id="resultado" class="card hidden">
@@ -101,8 +110,21 @@ DEMO_HTML = """<!DOCTYPE html>
   <script>
     let solicitantes = [];
     async function carregarSolicitantes() {
-      const r = await fetch('/v1/solicitantes');
-      solicitantes = await r.json();
+      const [rSol, rHealth] = await Promise.all([fetch('/v1/solicitantes'), fetch('/v1/health')]);
+      solicitantes = await rSol.json();
+      const health = await rHealth.json();
+      const pill = document.getElementById('llm-status');
+      const chk = document.getElementById('forcar-llm');
+      if (health.llm_ativo) {
+        pill.textContent = `LLM Ativa: ${health.llm_provider} (${health.llm_model})`;
+        pill.style.background = '#dcfce7';
+        pill.style.color = '#166534';
+        chk.checked = true;
+      } else {
+        pill.textContent = 'Modo Local (configure .env para LLM)';
+        pill.style.background = '#f1f5f9';
+        chk.checked = false;
+      }
       const sel = document.getElementById('solicitante');
       sel.innerHTML = solicitantes.map(s =>
         `<option value="${s.email}">${s.nome} — ${s.area}</option>`
@@ -136,10 +158,11 @@ DEMO_HTML = """<!DOCTYPE html>
       const texto = document.getElementById('texto').value.trim();
       if (!texto) return alert('Digite uma mensagem de pedido.');
 
+      const forcar_llm = document.getElementById('forcar-llm').checked;
       const resp = await fetch('/v1/pedidos', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id_pedido: 'DEMO-WEB', canal, email, data_hora: '2026-11-25 14:00', texto })
+        body: JSON.stringify({ id_pedido: 'DEMO-WEB', canal, email, data_hora: '2026-11-25 14:00', texto, forcar_llm })
       });
       const data = await resp.json();
 
@@ -151,6 +174,7 @@ DEMO_HTML = """<!DOCTYPE html>
       document.getElementById('rascunho').textContent = data.resposta_rascunho;
 
       const campos = [
+        ['Motor Utilizado', data.usou_llm ? `LLM em Nuvem (${data.llm_modelo})` : '1ª Linha Local (NLP + RapidFuzz • R$ 0,00)'],
         ['Protocolo', data.protocolo || '—'],
         ['Arquivo Origem', data.arquivo || '—'],
         ['Solicitante / Área', `${data.solicitante_nome} (${data.solicitante_area})`],

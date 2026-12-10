@@ -57,7 +57,7 @@ def test_api_todas_as_regras(tmp_path: Path) -> None:
     assert "/v1/pedidos" in rotas
     assert "/v1/pedidos/lote-csv" in rotas
     assert "/" in rotas
-    assert health() == {"status": "ok"}
+    assert health()["status"] == "ok"
     assert pagina_demonstracao().status_code == 200
 
     agente = AgenteService(db_path)

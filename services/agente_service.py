@@ -49,6 +49,7 @@ class AgenteService:
         id_slack: Optional[str] = None,
         area_informada: Optional[str] = None,
         solicitante_nome: Optional[str] = None,
+        forcar_llm: bool = False,
     ) -> ResultadoAtendimento:
         # Etapa 2c — Identifica solicitante e área real na aba solicitantes
         sol = self.repo.buscar_solicitante(email=email, id_slack=id_slack)
@@ -64,8 +65,9 @@ class AgenteService:
         )
         usou_llm = False
 
-        # Fallback seletivo na API de LLM em nuvem (Opção C) quando 1ª linha não identifica
-        if not ent.protocolo and not ent.eh_folha and match_forn is None and self.llm.ativo:
+        # Fallback seletivo (ou forçado na demo) na API de LLM em nuvem (Opção C)
+        precisa_llm = forcar_llm or (not ent.protocolo and not ent.eh_folha and match_forn is None)
+        if precisa_llm and self.llm.ativo:
             dados_llm = self.llm.extrair_entidades_fallback(texto, str(data_hora or ""))
             if dados_llm:
                 usou_llm = True
@@ -78,7 +80,7 @@ class AgenteService:
                 if dados_llm.get("valor") is not None and ent.valor is None:
                     ent.valor = float(dados_llm["valor"])
                     ent.valor_aproximado = bool(dados_llm.get("valor_aproximado", False))
-                if dados_llm.get("fornecedor"):
+                if dados_llm.get("fornecedor") and match_forn is None:
                     match_forn = self.normalizador.identificar(
                         str(dados_llm["fornecedor"]), cnpj=dados_llm.get("cnpj")
                     )
@@ -163,6 +165,29 @@ class AgenteService:
             pagamento=decisao.pagamento,
             fornecedor_citado=match_forn.razao_social if match_forn else None,
         )
+        if forcar_llm and self.llm.ativo:
+            from skills.redator_resposta import formatar_data_br, formatar_valor_brl, mascarar_dados_bancarios
+
+            dados_seguros: Dict[str, Any] = {
+                "fornecedor": (decisao.pagamento or {}).get("favorecido") or (match_forn.razao_social if match_forn else None),
+                "data": formatar_data_br((decisao.pagamento or {}).get("data")) if decisao.pagamento else None,
+                "valor": formatar_valor_brl((decisao.pagamento or {}).get("valor")) if decisao.pagamento else None,
+                "protocolo": decisao.protocolo or None,
+                "conta_mascarada": (
+                    mascarar_dados_bancarios(decisao.pagamento.get("conta_destino"), decisao.pagamento.get("forma"))
+                    if decisao.pagamento
+                    else None
+                ),
+            }
+            texto_llm = self.llm.redigir_resposta_llm(
+                acao=decisao.acao,
+                solicitante_nome=nome_sol,
+                justificativa=decisao.justificativa,
+                dados_seguros=dados_seguros,
+            )
+            if texto_llm and len([l for l in texto_llm.splitlines() if l.strip()]) <= 5:
+                resp_rascunho = texto_llm
+                usou_llm = True
 
         return ResultadoAtendimento(
             id_pedido=id_pedido,

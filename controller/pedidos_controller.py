@@ -30,8 +30,15 @@ def obter_agente() -> AgenteService:
 
 
 @router.get("/health")
-def health() -> Dict[str, str]:
-    return {"status": "ok"}
+def health() -> Dict[str, Any]:
+    if _agente_instance is None:
+        return {"status": "ok", "llm_ativo": False}
+    return {
+        "status": "ok",
+        "llm_ativo": _agente_instance.llm.ativo,
+        "llm_provider": _agente_instance.llm.provider,
+        "llm_model": _agente_instance.llm.model,
+    }
 
 
 @router.get("/solicitantes")
@@ -52,6 +59,7 @@ def processar_pedido_unitario(
         id_slack=payload.id_slack,
         area_informada=payload.area,
         solicitante_nome=payload.solicitante_nome,
+        forcar_llm=payload.forcar_llm,
     )
 
     comp_resumo = None
@@ -83,6 +91,7 @@ def processar_pedido_unitario(
         centro_custo=res.centro_custo,
         area_dona=res.area_dona,
         usou_llm=res.usou_llm,
+        llm_modelo=agente.llm.model if res.usou_llm else None,
         comprovante_resumo=comp_resumo,
     )
 

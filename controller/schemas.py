@@ -19,6 +19,10 @@ class PedidoRequest(BaseModel):
     solicitante_nome: Optional[str] = None
     area: Optional[str] = None
     texto: str = Field(..., min_length=1, description="Texto livre da solicitação de comprovante.")
+    forcar_llm: bool = Field(
+        default=False,
+        description="Se true e LLM estiver configurada no .env, aciona a LLM em nuvem na extração e redação.",
+    )
 
 
 class PedidoResponse(BaseModel):
@@ -35,4 +39,5 @@ class PedidoResponse(BaseModel):
     centro_custo: Optional[str] = None
     area_dona: Optional[str] = None
     usou_llm: bool = False
+    llm_modelo: Optional[str] = None
     comprovante_resumo: Optional[Dict[str, Any]] = None
