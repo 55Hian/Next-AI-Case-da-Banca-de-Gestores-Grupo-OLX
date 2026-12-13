@@ -59,11 +59,28 @@ pip install -r requirements.txt
 ```
 
 ### Passo 2 — Posicionar a base de dados (não incluída no repositório)
-Por regra do exercício, a `base_candidato/` não é republicada no GitHub. Extraia a pasta `base_candidato/` em `./dados/base_candidato/` (ou ajuste a variável `BASE_DADOS_DIR` no `.env` a partir de `.env.example`).
+Por regra do exercício, a `base_candidato/` não é republicada no GitHub. Extraia o conteúdo da base diretamente em `./dados/base_candidato/` (sem aninhar outra pasta `base_candidato/` dentro) de modo que a estrutura fique assim:
+
+```text
+dados/
+└── base_candidato/
+    ├── centros_de_custo.xlsx
+    ├── comprovantes/
+    │   ├── xml/
+    │   ├── txt/
+    │   └── excel/
+    ├── pedidos/
+    │   ├── pedidos.csv
+    │   ├── slack_export.json
+    │   └── emails/
+    └── treino/
+        └── respostas_treino.csv
+```
+
+Em seguida, crie o `.env` a partir do `.env.example`:
 
 ```bash
 copy .env.example .env
-# Ajuste BASE_DADOS_DIR=./dados/base_candidato (ou ../base_candidato)
 # Opcional: preencha LLM_PROVIDER=gemini e LLM_API_KEY=... para ativar o fallback em nuvem
 ```
 
@@ -82,7 +99,7 @@ python -m services.gerar_predicoes
 ```bash
 uvicorn app:app --reload
 ```
-- **Interface de demonstração (Banca):** `http://127.0.0.1:8000/`
+- **Interface de demonstração:** `http://127.0.0.1:8000/`
 - **Documentação interativa (Swagger):** `http://127.0.0.1:8000/docs`
 
 ### Passo 6 — Rodar os testes automatizados

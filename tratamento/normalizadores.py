@@ -39,7 +39,7 @@ def normalizar_protocolo(valor: Any) -> Optional[str]:
     s = str(valor).strip().upper()
     if not s:
         return None
-    m = re.fullmatch(r"PAG-?(\d{4})-?(\d{6})", s)
+    m = re.fullmatch(r"PAG[\s-]?(\d{4})[\s-]?(\d{6})", s)
     if m:
         return f"PAG-{m.group(1)}-{m.group(2)}"
     return None
@@ -74,28 +74,32 @@ def normalizar_data(valor: Any) -> Optional[str]:
     if not s:
         return None
 
-    # YYYY-MM-DD ou YYYY/MM/DD
-    m = re.fullmatch(r"(\d{4})[-/](\d{1,2})[-/](\d{1,2})", s)
+    # Remove sufixo de hora (ex: "2026-05-10 14:30:00" ou "10/05/2026T14:30:00")
+    s_data = re.split(r"[T\s]+", s)[0] if re.match(r"^\d{2,4}[-/.]\d{1,2}[-/.]\d{2,4}[T\s]\d{1,2}:", s) else s
+
+    # YYYY-MM-DD, YYYY/MM/DD ou YYYY.MM.DD
+    m = re.fullmatch(r"(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})", s_data)
     if m:
         return _validar_data(int(m.group(1)), int(m.group(2)), int(m.group(3)))
 
     # YYYYMMDD
-    m = re.fullmatch(r"(\d{4})(\d{2})(\d{2})", s)
+    m = re.fullmatch(r"(\d{4})(\d{2})(\d{2})", s_data)
     if m:
         return _validar_data(int(m.group(1)), int(m.group(2)), int(m.group(3)))
 
     # DD/MM/YYYY ou DD-MM-YYYY ou DD.MM.YYYY
-    m = re.fullmatch(r"(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{4})", s)
+    m = re.fullmatch(r"(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{4})", s_data)
     if m:
         return _validar_data(int(m.group(3)), int(m.group(2)), int(m.group(1)))
 
     # DD/MM/YY
-    m = re.fullmatch(r"(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{2})", s)
+    m = re.fullmatch(r"(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{2})", s_data)
     if m:
         return _validar_data(2000 + int(m.group(3)), int(m.group(2)), int(m.group(1)))
 
-    # DD-mon-YYYY (ex: 07-jan-2026)
-    m = re.fullmatch(r"(\d{1,2})[-/ ]([a-zç]+)[-/ ](\d{4})", s.lower())
+    # DD-mon-YYYY ou "DD de mes de YYYY" (ex: 07-jan-2026, 07 de janeiro de 2026)
+    s_norm = normalizar_texto(s)
+    m = re.fullmatch(r"(\d{1,2})(?:[-/ ]+| de )([a-z]+)(?:[-/ ]+| de )(\d{4})", s_norm)
     if m:
         mes = MESES_MAP.get(m.group(2))
         if mes:
@@ -132,6 +136,9 @@ def normalizar_valor(valor: Any, em_centavos: bool = False) -> Optional[float]:
         return None
 
     if em_centavos:
+        # Nunca converte valor negativo em positivo; sinal '-' invalida o valor indexado (D6)
+        if "-" in s:
+            return None
         digits = re.sub(r"\D", "", s)
         if not digits:
             return None
@@ -172,11 +179,11 @@ def normalizar_forma(valor: Any) -> str:
 
 
 def normalizar_via(valor: Any) -> int:
-    """Retorna 2 para segunda via, 1 caso contrário."""
+    """Retorna 2 apenas para indicadores explícitos de segunda via; 1 caso contrário (D9)."""
     if valor is None:
         return 1
     t = normalizar_texto(valor)
-    if t in {"2", "2.0", "2a", "2a via", "segunda", "segunda via", "true", "sim"} or "2" in t:
+    if t in {"2", "2.0", "2a", "2a via", "segunda", "segunda via"}:
         return 2
     return 1
 

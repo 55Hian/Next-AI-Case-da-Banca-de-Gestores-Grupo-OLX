@@ -45,6 +45,7 @@
 | **Linhas de largura fixa truncadas (< 103 chars)** | Dezenas de linhas (tamanhos de 23 a 94 caracteres) | Registro cortado antes de completar os 103 chars | Descartadas para quarentena e contabilizadas no log do ETL | **Descartado e Sinalizado** |
 | **Variação livre na forma de pagamento** | 12+ grafias distintas | `PIX`, `pix`, `Pix`, `Transferência PIX`, `Transf. TED`, `BOL`, `Bol.`, `boleto bancário` | Mapeamento canônico para `PIX`, `TED`, `BOLETO` | **Tratado** |
 | **Centro de custo ausente** | **558 registros** | Campo vazio entre delimitadores | Fallback para `centro_custo_padrao` (Regra 2) | **Tratado (Regra 2)** |
+| **Ausência estrutural de `conta_destino` na largura fixa** | **~15.000 registros** (15 arquivos de 103 chars) | Layout fixo de 103 chars traz apenas 8 campos (sem conta) | Armazenado como `""` conforme especificação do layout de origem | **Sinalizado (característica da origem)** |
 
 ---
 
@@ -73,6 +74,25 @@ A execução completa do pipeline (`python -m tratamento.etl_pipeline`) processo
 | **Tratamentos especiais aplicados** | 422 `&` corrigidos; 7 XMLs recuperados bloco a bloco | 8 arqs Latin-1; 3 layouts | 49 abas lidas; 9 abas `aux` ignoradas | — |
 
 - **Deduplicação por protocolo:** de **149.015** registros válidos, **1.840 duplicatas** foram consolidadas em **147.175 pagamentos únicos canônicos** no SQLite, com **499 segundas vias (`via = 2`) priorizadas** sobre a 1ª via.
+
+#### Modelo Relacional Resultante (`dados/base_canonica.sqlite`)
+
+![Mapa Relacional — Base Canônica SQLite](imagens/mapa_relacional.svg)
+
+---
+
+### 2.4.1 Governança e Decisões Auditadas do ETL (Sem Perda Silenciosa de Dados)
+
+Após auditoria linha a linha do pipeline (`parsers.py`, `normalizadores.py`, `etl_pipeline.py`), foram consolidadas as seguintes regras de integridade:
+
+| Decisão | Regra Aplicada no ETL | Garantia de Integridade |
+| --- | --- | --- |
+| **Preservação dos valores originais (D5, D6, D7)** | A tabela `comprovantes` mantém `data_original`, `valor_original` e `cnpj_original` exatamente como vieram no comprovante, sem sobrescrever o dado bruto. | Valores inválidos/negativos nunca são convertidos em positivos (ex.: `em_centavos` bloqueia sinal `-`); campos indexados ficam `NULL` e sinalizados para tratamento N2 (Financeiro). |
+| **Enriquecimento seguro de CNPJ (D7)** | Quando `cnpj` está inválido/ausente, aplica 2 estratégias em cascata: (1) nome exato único em `fornecedores` **com validação cruzada** contra `cnpj_original` (bloqueia conflitos); (2) fallback por prefixo único de `cnpj_original` (≥ 8 dígitos) quando o nome tem erro de grafia. | Mantém `cnpj_original` intacto (`cnpj_enriquecido = 1`), bloqueia conflitos entre nome e CNPJ bruto e evita ambiguidades. |
+| **Varredura completa de cabeçalho no Excel (D4)** | Removido o limite arbitrário de 10 linhas na busca do cabeçalho por aba. | Elimina risco de ignorar abas válidas cujo cabeçalho comece após a linha 10. |
+| **Mapeamento por regex em TXT de 8 colunas e `via` estrita (D8, D9)** | Em linhas `;`/`\|` com 8 colunas, só recupera se `protocolo` + `forma` estiverem válidos e o 8º campo casar regex estrito de `via` ou de `conta_destino` (sem deslocar colunas); ambíguos e `< 8` cols vão para quarentena. `normalizar_via()` aceita apenas `{"2", "2.0", "2a", "2a via", "segunda", "segunda via"}`. | Recupera linhas recuperáveis com zero injeção cruzada de colunas e impede que textos estranhos ou booleanos (`"true"`/`"sim"`) virem `via = 2`. |
+| **Deduplicação com merge 2ª via + 1ª via (D11)** | A 2ª via prevalece sempre em `via`, `arquivo` e em todos os campos preenchidos nela; campos vazios na 2ª via são completados com os dados presentes na 1ª via. | Evita perda de `conta_destino` ou `centro_custo` quando a 2ª via vem de um layout mais pobre (ex.: TXT largura fixa). |
+| **Quarentena analítica completa (D1, D12)** | Todo registro/linha removido (protocolo inválido/vazio, TXT com `< 9` colunas ou `< 103` chars) é gravado na tabela `comprovantes_quarentena` (SQLite) e exportado em `resultados/quarentena_etl.csv`. | 100% de rastreabilidade analítica para auditoria e saneamento na origem. |
 
 ---
 

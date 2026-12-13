@@ -1,0 +1,242 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 585" width="1120" height="585">
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", Arial, Helvetica, sans-serif; }
+      .title { fill: #0f172a; font-size: 18px; font-weight: 700; }
+      .subtitle { fill: #64748b; font-size: 12px; }
+      .tbl-card { fill: #ffffff; stroke-width: 1.8; rx: 8; ry: 8; }
+      .tbl-comp { stroke: #2563eb; }
+      .tbl-cc { stroke: #059669; }
+      .tbl-forn { stroke: #9333ea; }
+      .tbl-sol { stroke: #0284c7; }
+      .tbl-leg { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; rx: 8; ry: 8; }
+      .hdr-comp { fill: #dbeafe; }
+      .hdr-cc { fill: #d1fae5; }
+      .hdr-forn { fill: #f3e8ff; }
+      .hdr-sol { fill: #e0f2fe; }
+      .tbl-name { fill: #0f172a; font-size: 13.5px; font-weight: 700; }
+      .tbl-meta { fill: #475569; font-size: 10.5px; }
+      .col-name { fill: #0f172a; font-size: 12px; font-weight: 600; }
+      .col-type { fill: #64748b; font-size: 11px; }
+      .row-sep { stroke: #f1f5f9; stroke-width: 1; }
+      .badge-pk { fill: #fef3c7; stroke: #d97706; stroke-width: 1; }
+      .badge-pk-txt { fill: #b45309; font-size: 9.5px; font-weight: 700; }
+      .badge-idx { fill: #e0f2fe; stroke: #0284c7; stroke-width: 1; }
+      .badge-idx-txt { fill: #0369a1; font-size: 9.5px; font-weight: 700; }
+      .edge { fill: none; stroke: #475569; stroke-width: 1.8; }
+      .edge-dash { fill: none; stroke: #9333ea; stroke-width: 1.8; stroke-dasharray: 6 4; }
+      .edge-lbl { fill: #334155; font-size: 10.5px; font-weight: 600; }
+      .edge-sub { fill: #64748b; font-size: 10px; }
+      .leg-title { fill: #0f172a; font-size: 12.5px; font-weight: 700; }
+      .leg-txt { fill: #334155; font-size: 11px; }
+    </style>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9333ea" />
+    </marker>
+  </defs>
+
+  <rect width="1120" height="585" fill="#ffffff" />
+
+  <!-- Cabeçalho -->
+  <text x="30" y="34" class="title">Mapa Relacional — Base Canônica SQLite (dados/base_canonica.sqlite)</text>
+  <text x="30" y="54" class="subtitle">4 tabelas indexadas geradas pelo Pipeline ETL (XML + TXT + Excel) e consultadas pelo Agente de IA e Motor de Política</text>
+  <line x1="30" y1="68" x2="1090" y2="68" stroke="#cbd5e1" stroke-width="1.2" />
+
+  <!-- ==================== TABELA: comprovantes ==================== -->
+  <g transform="translate(30, 92)">
+    <rect width="310" height="456" class="tbl-card tbl-comp" />
+    <path d="M 0 8 Q 0 0 8 0 L 302 0 Q 310 0 310 8 L 310 46 L 0 46 Z" class="hdr-comp" />
+    <line x1="0" y1="46" x2="310" y2="46" stroke="#2563eb" stroke-width="1.2" />
+    <text x="14" y="22" class="tbl-name">comprovantes</text>
+    <text x="14" y="38" class="tbl-meta">~147.175 registros únicos (deduplicados, 2ª via)</text>
+
+    <!-- 12 colunas (32px cada) -->
+    <text x="14" y="70" class="col-name">protocolo</text>
+    <text x="165" y="70" class="col-type">TEXT</text>
+    <rect x="262" y="57" width="34" height="17" rx="4" class="badge-pk" />
+    <text x="279" y="69" text-anchor="middle" class="badge-pk-txt">PK</text>
+    <line x1="10" y1="81" x2="300" y2="81" class="row-sep" />
+
+    <text x="14" y="102" class="col-name">data</text>
+    <text x="165" y="102" class="col-type">TEXT (YYYY-MM-DD)</text>
+    <rect x="262" y="89" width="34" height="17" rx="4" class="badge-idx" />
+    <text x="279" y="101" text-anchor="middle" class="badge-idx-txt">IDX</text>
+    <line x1="10" y1="113" x2="300" y2="113" class="row-sep" />
+
+    <text x="14" y="134" class="col-name">valor</text>
+    <text x="165" y="134" class="col-type">REAL</text>
+    <rect x="262" y="121" width="34" height="17" rx="4" class="badge-idx" />
+    <text x="279" y="133" text-anchor="middle" class="badge-idx-txt">IDX</text>
+    <line x1="10" y1="145" x2="300" y2="145" class="row-sep" />
+
+    <text x="14" y="166" class="col-name">favorecido</text>
+    <text x="165" y="166" class="col-type">TEXT</text>
+    <line x1="10" y1="177" x2="300" y2="177" class="row-sep" />
+
+    <text x="14" y="198" class="col-name">favorecido_norm</text>
+    <text x="165" y="198" class="col-type">TEXT</text>
+    <rect x="262" y="185" width="34" height="17" rx="4" class="badge-idx" />
+    <text x="279" y="197" text-anchor="middle" class="badge-idx-txt">IDX</text>
+    <line x1="10" y1="209" x2="300" y2="209" class="row-sep" />
+
+    <text x="14" y="230" class="col-name">cnpj</text>
+    <text x="165" y="230" class="col-type">TEXT (14 dígitos)</text>
+    <rect x="262" y="217" width="34" height="17" rx="4" class="badge-idx" />
+    <text x="279" y="229" text-anchor="middle" class="badge-idx-txt">IDX</text>
+    <line x1="10" y1="241" x2="300" y2="241" class="row-sep" />
+
+    <text x="14" y="262" class="col-name">centro_custo</text>
+    <text x="165" y="262" class="col-type">TEXT (FK lógica)</text>
+    <line x1="10" y1="273" x2="300" y2="273" class="row-sep" />
+
+    <text x="14" y="294" class="col-name">forma</text>
+    <text x="165" y="294" class="col-type">TEXT (PIX/TED/BOL)</text>
+    <line x1="10" y1="305" x2="300" y2="305" class="row-sep" />
+
+    <text x="14" y="326" class="col-name">conta_destino</text>
+    <text x="165" y="326" class="col-type">TEXT (mascarada R4)</text>
+    <line x1="10" y1="337" x2="300" y2="337" class="row-sep" />
+
+    <text x="14" y="358" class="col-name">via</text>
+    <text x="165" y="358" class="col-type">INTEGER (1 ou 2)</text>
+    <line x1="10" y1="369" x2="300" y2="369" class="row-sep" />
+
+    <text x="14" y="390" class="col-name">arquivo</text>
+    <text x="165" y="390" class="col-type">TEXT (origem exata)</text>
+    <line x1="10" y1="401" x2="300" y2="401" class="row-sep" />
+
+    <text x="14" y="422" class="col-name">origem</text>
+    <text x="165" y="422" class="col-type">TEXT (xml/txt/excel)</text>
+  </g>
+
+  <!-- ==================== TABELA: centros_de_custo ==================== -->
+  <g transform="translate(465, 92)">
+    <rect width="275" height="186" class="tbl-card tbl-cc" />
+    <path d="M 0 8 Q 0 0 8 0 L 267 0 Q 275 0 275 8 L 275 46 L 0 46 Z" class="hdr-cc" />
+    <line x1="0" y1="46" x2="275" y2="46" stroke="#059669" stroke-width="1.2" />
+    <text x="14" y="22" class="tbl-name">centros_de_custo</text>
+    <text x="14" y="38" class="tbl-meta">54 centros de custo (Regras 1 e 2)</text>
+
+    <text x="14" y="72" class="col-name">codigo</text>
+    <text x="135" y="72" class="col-type">TEXT</text>
+    <rect x="227" y="59" width="34" height="17" rx="4" class="badge-pk" />
+    <text x="244" y="71" text-anchor="middle" class="badge-pk-txt">PK</text>
+    <line x1="10" y1="84" x2="265" y2="84" class="row-sep" />
+
+    <text x="14" y="106" class="col-name">descricao</text>
+    <text x="135" y="106" class="col-type">TEXT</text>
+    <line x1="10" y1="118" x2="265" y2="118" class="row-sep" />
+
+    <text x="14" y="140" class="col-name">area_dona</text>
+    <text x="135" y="140" class="col-type">TEXT</text>
+    <line x1="10" y1="152" x2="265" y2="152" class="row-sep" />
+
+    <text x="14" y="172" class="col-name">restrito</text>
+    <text x="135" y="172" class="col-type">TEXT (sim/nao)</text>
+  </g>
+
+  <!-- ==================== TABELA: fornecedores ==================== -->
+  <g transform="translate(465, 362)">
+    <rect width="275" height="186" class="tbl-card tbl-forn" />
+    <path d="M 0 8 Q 0 0 8 0 L 267 0 Q 275 0 275 8 L 275 46 L 0 46 Z" class="hdr-forn" />
+    <line x1="0" y1="46" x2="275" y2="46" stroke="#9333ea" stroke-width="1.2" />
+    <text x="14" y="22" class="tbl-name">fornecedores</text>
+    <text x="14" y="38" class="tbl-meta">1.805 fornecedores (fuzzy + fallback CC)</text>
+
+    <text x="14" y="72" class="col-name">razao_social</text>
+    <text x="155" y="72" class="col-type">TEXT</text>
+    <line x1="10" y1="84" x2="265" y2="84" class="row-sep" />
+
+    <text x="14" y="106" class="col-name">razao_norm</text>
+    <text x="155" y="106" class="col-type">TEXT</text>
+    <rect x="227" y="93" width="34" height="17" rx="4" class="badge-idx" />
+    <text x="244" y="105" text-anchor="middle" class="badge-idx-txt">IDX</text>
+    <line x1="10" y1="118" x2="265" y2="118" class="row-sep" />
+
+    <text x="14" y="140" class="col-name">cnpj</text>
+    <text x="155" y="140" class="col-type">TEXT</text>
+    <rect x="227" y="127" width="34" height="17" rx="4" class="badge-idx" />
+    <text x="244" y="139" text-anchor="middle" class="badge-idx-txt">IDX</text>
+    <line x1="10" y1="152" x2="265" y2="152" class="row-sep" />
+
+    <text x="14" y="172" class="col-name">centro_custo_padrao</text>
+    <text x="155" y="172" class="col-type">TEXT (FK lógica)</text>
+  </g>
+
+  <!-- ==================== TABELA: solicitantes ==================== -->
+  <g transform="translate(855, 92)">
+    <rect width="235" height="186" class="tbl-card tbl-sol" />
+    <path d="M 0 8 Q 0 0 8 0 L 227 0 Q 235 0 235 8 L 235 46 L 0 46 Z" class="hdr-sol" />
+    <line x1="0" y1="46" x2="235" y2="46" stroke="#0284c7" stroke-width="1.2" />
+    <text x="14" y="22" class="tbl-name">solicitantes</text>
+    <text x="14" y="38" class="tbl-meta">24 solicitantes (CSV, Slack, E-mail)</text>
+
+    <text x="14" y="72" class="col-name">nome</text>
+    <text x="115" y="72" class="col-type">TEXT</text>
+    <line x1="10" y1="84" x2="225" y2="84" class="row-sep" />
+
+    <text x="14" y="106" class="col-name">email</text>
+    <text x="115" y="106" class="col-type">TEXT</text>
+    <rect x="187" y="93" width="34" height="17" rx="4" class="badge-idx" />
+    <text x="204" y="105" text-anchor="middle" class="badge-idx-txt">IDX</text>
+    <line x1="10" y1="118" x2="225" y2="118" class="row-sep" />
+
+    <text x="14" y="140" class="col-name">area</text>
+    <text x="115" y="140" class="col-type">TEXT</text>
+    <line x1="10" y1="152" x2="225" y2="152" class="row-sep" />
+
+    <text x="14" y="172" class="col-name">id_slack</text>
+    <text x="115" y="172" class="col-type">TEXT</text>
+    <rect x="187" y="159" width="34" height="17" rx="4" class="badge-idx" />
+    <text x="204" y="171" text-anchor="middle" class="badge-idx-txt">IDX</text>
+  </g>
+
+  <!-- ==================== LEGENDA ==================== -->
+  <g transform="translate(855, 362)">
+    <rect width="235" height="186" class="tbl-leg" />
+    <text x="14" y="26" class="leg-title">Legenda &amp; Regras de Join</text>
+    <line x1="14" y1="36" x2="221" y2="36" stroke="#cbd5e1" stroke-width="1" />
+
+    <rect x="14" y="48" width="30" height="16" rx="4" class="badge-pk" />
+    <text x="29" y="60" text-anchor="middle" class="badge-pk-txt">PK</text>
+    <text x="52" y="60" class="leg-txt">Chave primária única</text>
+
+    <rect x="14" y="74" width="30" height="16" rx="4" class="badge-idx" />
+    <text x="29" y="86" text-anchor="middle" class="badge-idx-txt">IDX</text>
+    <text x="52" y="86" class="leg-txt">Índice SQLite (&lt; 1 ms)</text>
+
+    <line x1="14" y1="112" x2="44" y2="112" class="edge" marker-end="url(#arrow-gray)" />
+    <text x="52" y="116" class="leg-txt">Relacionamento principal</text>
+
+    <line x1="14" y1="138" x2="44" y2="138" class="edge-dash" marker-end="url(#arrow-purple)" />
+    <text x="52" y="142" class="leg-txt">Fallback CC (Regra 2)</text>
+
+    <text x="14" y="168" class="edge-sub">Nota: CC-RH-02 (Folha) aceita</text>
+    <text x="14" y="180" class="edge-sub">solicitantes de RH ou Finanças (R1).</text>
+  </g>
+
+  <!-- ==================== CONECTORES (ZERO CRUZAMENTOS) ==================== -->
+
+  <!-- 1. comprovantes -> centros_de_custo -->
+  <line x1="340" y1="185" x2="461" y2="185" class="edge" marker-end="url(#arrow-gray)" />
+  <text x="401" y="171" text-anchor="middle" class="edge-lbl">centro_custo</text>
+  <text x="401" y="201" text-anchor="middle" class="edge-sub">= codigo (N : 1)</text>
+
+  <!-- 2. comprovantes -> fornecedores -->
+  <line x1="340" y1="455" x2="461" y2="455" class="edge" marker-end="url(#arrow-gray)" />
+  <text x="401" y="441" text-anchor="middle" class="edge-lbl">cnpj / fav_norm</text>
+  <text x="401" y="471" text-anchor="middle" class="edge-sub">match fornecedor (N : 1)</text>
+
+  <!-- 3. fornecedores -> centros_de_custo (Fallback Regra 2) -->
+  <line x1="602" y1="362" x2="602" y2="282" class="edge-dash" marker-end="url(#arrow-purple)" />
+  <text x="614" y="317" class="edge-lbl" fill="#7e22ce">centro_custo_padrao = codigo</text>
+  <text x="614" y="332" class="edge-sub">Fallback se comprovante sem CC (Regra 2)</text>
+
+  <!-- 4. solicitantes -> centros_de_custo -->
+  <line x1="855" y1="185" x2="744" y2="185" class="edge" marker-end="url(#arrow-gray)" />
+  <text x="800" y="171" text-anchor="middle" class="edge-lbl">area = area_dona</text>
+  <text x="800" y="201" text-anchor="middle" class="edge-sub">Regras 1 e 2</text>
+</svg>

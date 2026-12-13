@@ -51,6 +51,14 @@ Para evitar acoplamento entre canais de entrada, limpeza de dados e regras de co
 
 ---
 
+### 1.3 Mapa Relacional da Base Canônica (`dados/base_canonica.sqlite`)
+
+O Pipeline ETL consolida os 175 arquivos de comprovantes e as 3 abas de `centros_de_custo.xlsx` em **4 tabelas SQLite indexadas** (`< 1 ms` por consulta), usadas tanto pelo Agente de IA quanto pelo Motor de Política determinístico:
+
+![Mapa Relacional — Base Canônica SQLite](imagens/mapa_relacional.svg)
+
+---
+
 ## 2. Principais Decisões de Arquitetura e Alternativas Descartadas
 
 | Decisão | O que escolhemos | Por que escolhemos | Alternativas descartadas |

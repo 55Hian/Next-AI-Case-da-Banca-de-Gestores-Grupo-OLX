@@ -144,7 +144,10 @@ def executar_lote(base_dir: str, db_path: str, out_dir: str) -> Dict[str, object
 
 
 if __name__ == "__main__":
-    base = os.getenv("BASE_DADOS_DIR", os.path.join("..", "base_candidato"))
+    from dotenv import load_dotenv
+
+    load_dotenv()
+    base = os.getenv("BASE_DADOS_DIR", os.path.join("dados", "base_candidato"))
     db = os.getenv("DB_PATH", os.path.join("dados", "base_canonica.sqlite"))
     out = os.path.join("resultados")
     resumo = executar_lote(base, db, out)

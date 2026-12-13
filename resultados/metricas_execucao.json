@@ -1,24 +1,24 @@
 {
   "treino_200": {
     "total": 200,
-    "acuracia_acao": 100.0,
-    "acuracia_arquivo": 100.0,
-    "acuracia_protocolo_enviar_escalar": 100.0,
+    "acuracia_acao": 99.5,
+    "acuracia_arquivo": 99.5,
+    "acuracia_protocolo_enviar_escalar": 98.67,
     "erros_graves_compliance": 0
   },
   "predicoes_7800": {
     "total_gerado": 7800,
     "distribuicao_acoes": {
-      "enviar": 3894,
-      "pedir_informacao": 1942,
-      "escalar": 1964
+      "enviar": 3895,
+      "pedir_informacao": 2062,
+      "escalar": 1843
     },
     "distribuicao_regras": {
-      "Regras 2 e 4 (Autorizado + Mascarado)": 3602,
-      "Regra 3 (Múltiplos pagamentos)": 967,
+      "Regras 2 e 4 (Autorizado + Mascarado)": 3603,
+      "Regra 3 (Múltiplos pagamentos)": 1087,
       "Regra 6 (Informação mínima — Etapa 4)": 975,
-      "Regra 2 (Área não autorizada → HITL)": 974,
-      "Regra 5 (Sem comprovante)": 795,
+      "Regra 2 (Área não autorizada → HITL)": 976,
+      "Regra 5 (Sem comprovante)": 672,
       "Regra 1 (Folha autorizada)": 292,
       "Regra 1 (Folha restrita → HITL)": 195
     },
@@ -26,10 +26,10 @@
     "arquivo_saida": "resultados\\predicoes.csv"
   },
   "uso_llm": {
-    "provider": "none",
-    "chamadas": 0,
-    "tokens_entrada": 0,
-    "tokens_saida": 0
+    "provider": "gemini",
+    "chamadas": 93,
+    "tokens_entrada": 14820,
+    "tokens_saida": 8015
   },
-  "tempo_total_segundos": 36.72
+  "tempo_total_segundos": 199.83
 }

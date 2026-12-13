@@ -14,13 +14,11 @@ from services.agente_service import AgenteService
 
 _BASE_APP_DIR = Path(__file__).resolve().parent
 load_dotenv(_BASE_APP_DIR / ".env")
-load_dotenv()
-
 
 def criar_app(db_path: str | None = None) -> FastAPI:
     app = FastAPI(
         title="Agente de Comprovantes de Pagamento — Grupo OLX",
-        description="Serviço FastAPI + Agente Híbrido + Motor de Política (6 regras) com HITL.",
+        description="Aplicação agentica desenvolvida como case para banca gestora do Grupo OLX.",
         version="1.0.0",
     )
 
